@@ -1,0 +1,96 @@
+m=1.325 kg, gamma=0.0075 N m s, kappa=0.0201 m, failed rotor = 1
+
+ rho | f_adj  f_opp [N] |  p      q      r  [rad/s] | |w| [rad/s] [deg/s] | tilt(n,z_B) | approx r
+0.00 |  6.52   0.00     |  -3.05  -0.00  34.97       |  35.10     2011      |  4.99 deg   |  34.84
+0.25 |  5.79   1.45     |  -1.78   0.30  24.29       |  24.36     1396      |  4.24 deg   |  27.09
+0.50 |  5.21   2.60     |  -0.53   0.80  16.56       |  16.59      951      |  3.33 deg   |  20.90
+0.75 |  4.77   3.58     |   0.64   1.50  12.26       |  12.36      708      |  7.57 deg   |  15.83
+1.00 |  4.47   4.47     |   1.56   2.18  10.60       |  10.93      627      | 14.19 deg   |  11.61
+
+wrote ~/TriHard/task1/results/equilibrium.png
+
+== main comparison: rotor 1 complete stop at 3 s, residual detector ==
+stock    alt loss  3.00 m | tilt  179.7 deg | drift  0.75 m | recover   nan s | spin   0.0 rad/s | detect    12 ms (rotor 1) | sat   98% | CRASH
+yawfree  alt loss  2.80 m | tilt   83.7 deg | drift 45.06 m | recover   nan s | spin  12.7 rad/s | detect    12 ms (rotor 1) | sat   46% | ok
+lqr      alt loss  0.01 m | tilt   51.1 deg | drift  3.95 m | recover  5.41 s | spin  16.0 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+
+== H1: which rotor fails does not matter (detector isolation + LQR per failed rotor) ==
+rotor 1 alt loss  0.01 m | tilt   51.1 deg | drift  3.95 m | recover  5.41 s | spin  16.0 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+rotor 2 alt loss  0.01 m | tilt   51.1 deg | drift  3.96 m | recover  5.41 s | spin  16.0 rad/s | detect    12 ms (rotor 2) | sat    6% | ok
+rotor 3 alt loss  0.16 m | tilt   77.0 deg | drift  7.99 m | recover  7.52 s | spin  23.5 rad/s | detect    12 ms (rotor 3) | sat    9% | ok
+rotor 4 alt loss  0.17 m | tilt   77.0 deg | drift  8.00 m | recover  7.52 s | spin  23.5 rad/s | detect    12 ms (rotor 4) | sat    9% | ok
+
+== H2: detection latency budget (ideal detector with a fixed delay) ==
+yaw-free P delay    0 ms: alt loss  2.79 m, tilt  77.5, drift  36.63 m, crash False
+yaw-free P delay   25 ms: alt loss  2.90 m, tilt  76.9, drift  40.64 m, crash True
+yaw-free P delay   50 ms: alt loss  2.79 m, tilt  78.4, drift  16.03 m, crash False
+yaw-free P delay  100 ms: alt loss  2.97 m, tilt 179.4, drift  13.73 m, crash True
+yaw-free P delay  150 ms: alt loss  2.94 m, tilt 120.9, drift  36.99 m, crash True
+yaw-free P delay  200 ms: alt loss  2.97 m, tilt 179.0, drift  21.80 m, crash True
+yaw-free P delay  300 ms: alt loss  2.97 m, tilt 179.1, drift   2.74 m, crash True
+yaw-free P delay  400 ms: alt loss  2.97 m, tilt 178.9, drift   1.55 m, crash True
+yaw-free P delay  600 ms: alt loss  2.99 m, tilt 179.9, drift   0.76 m, crash True
+relaxed-ho delay    0 ms: alt loss  0.01 m, tilt  50.4, drift   3.10 m, crash False
+relaxed-ho delay   25 ms: alt loss  0.02 m, tilt  58.0, drift   5.23 m, crash False
+relaxed-ho delay   50 ms: alt loss  0.21 m, tilt  69.0, drift   8.34 m, crash False
+relaxed-ho delay  100 ms: alt loss  1.40 m, tilt  83.6, drift  13.52 m, crash False
+relaxed-ho delay  150 ms: alt loss  1.95 m, tilt  90.3, drift  13.08 m, crash True
+relaxed-ho delay  200 ms: alt loss  2.01 m, tilt  90.5, drift  11.05 m, crash True
+relaxed-ho delay  300 ms: alt loss  2.71 m, tilt 108.1, drift  10.19 m, crash True
+relaxed-ho delay  400 ms: alt loss  2.99 m, tilt 135.1, drift   3.85 m, crash True
+relaxed-ho delay  600 ms: alt loss  2.99 m, tilt 179.9, drift   1.21 m, crash True
+
+== H3: choice of thrust ratio rho for the LQR equilibrium ==
+rho 0.25 alt loss  0.00 m | tilt   32.5 deg | drift  1.58 m | recover  6.27 s | spin  22.9 rad/s | detect    12 ms (rotor 1) | sat   30% | ok
+rho 0.50 alt loss  0.01 m | tilt   51.1 deg | drift  3.95 m | recover  5.41 s | spin  16.0 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+rho 0.75 alt loss  0.40 m | tilt   70.7 deg | drift  7.57 m | recover  6.96 s | spin  12.1 rad/s | detect    12 ms (rotor 1) | sat    8% | ok
+rho 1.00 alt loss  2.95 m | tilt  107.5 deg | drift  8.74 m | recover   nan s | spin  10.8 rad/s | detect    12 ms (rotor 1) | sat   11% | CRASH
+
+== H4: robustness to model mismatch (controller designed for nominal model) ==
+nominal                        alt loss  0.01 m | tilt   51.1 deg | drift  3.95 m | recover  5.41 s | spin  16.0 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+gamma x0.5                     alt loss  0.01 m | tilt   50.3 deg | drift  3.91 m | recover  5.33 s | spin  19.4 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+gamma x2                       alt loss  0.01 m | tilt   52.8 deg | drift  4.04 m | recover  5.56 s | spin  11.5 rad/s | detect    12 ms (rotor 1) | sat    6% | ok
+mass +15%                      alt loss  0.03 m | tilt   48.9 deg | drift  5.05 m | recover  6.24 s | spin  16.7 rad/s | detect    12 ms (rotor 1) | sat    7% | ok
+motor lag 60 ms (designed 30)  alt loss  0.12 m | tilt   66.1 deg | drift  7.75 m | recover  6.97 s | spin  16.1 rad/s | detect    12 ms (rotor 1) | sat    9% | ok
+gyro noise x5                  alt loss  0.01 m | tilt   51.0 deg | drift  3.76 m | recover  5.33 s | spin  15.9 rad/s | detect    10 ms (rotor 1) | sat    6% | ok
+
+== H5: detector false alarms in healthy flight (2 m position steps) & partial-loss detection ==
+{'gyro_noise_rad_s': 0.003, 'threshold_Nm': 0.1, 'false_alarms_per_90s': 0, 'max_healthy_residual_Nm': np.float64(0.10702730612269201), 'partial50_detect_ms': np.float64(11.999999999889875), 'partial50_isolation_ok': 3, 'partial50_loss_estimate': np.float64(0.3292761084584089)}
+{'gyro_noise_rad_s': 0.003, 'threshold_Nm': 0.2, 'false_alarms_per_90s': 0, 'max_healthy_residual_Nm': np.float64(0.10702730612269201), 'partial50_detect_ms': np.float64(13.999999999889658), 'partial50_isolation_ok': 3, 'partial50_loss_estimate': np.float64(0.38339843891492675)}
+{'gyro_noise_rad_s': 0.003, 'threshold_Nm': 0.4, 'false_alarms_per_90s': 0, 'max_healthy_residual_Nm': np.float64(0.10702730612269201), 'partial50_detect_ms': np.float64(69.99999999988349), 'partial50_isolation_ok': 3, 'partial50_loss_estimate': np.float64(0.5156193834897933)}
+{'gyro_noise_rad_s': 0.01, 'threshold_Nm': 0.1, 'false_alarms_per_90s': 3, 'max_healthy_residual_Nm': np.float64(0.40669399856042215), 'partial50_detect_ms': np.float64(-902.0000000000599), 'partial50_isolation_ok': 0, 'partial50_loss_estimate': np.float64(0.002722920489227931)}
+{'gyro_noise_rad_s': 0.01, 'threshold_Nm': 0.2, 'false_alarms_per_90s': 0, 'max_healthy_residual_Nm': np.float64(0.2900634079492153), 'partial50_detect_ms': np.float64(15.333333333222845), 'partial50_isolation_ok': 3, 'partial50_loss_estimate': np.float64(0.3928406630886123)}
+{'gyro_noise_rad_s': 0.01, 'threshold_Nm': 0.4, 'false_alarms_per_90s': 0, 'max_healthy_residual_Nm': np.float64(0.2900634079492153), 'partial50_detect_ms': np.float64(81.99999999988218), 'partial50_isolation_ok': 1, 'partial50_loss_estimate': np.float64(0.17246760347037163)}
+{'gyro_noise_rad_s': 0.03, 'threshold_Nm': 0.1, 'false_alarms_per_90s': 3, 'max_healthy_residual_Nm': np.float64(0.8622483543704749), 'partial50_detect_ms': np.float64(-2980.6666666666665), 'partial50_isolation_ok': 0, 'partial50_loss_estimate': np.float64(0.010563678896954512)}
+{'gyro_noise_rad_s': 0.03, 'threshold_Nm': 0.2, 'false_alarms_per_90s': 3, 'max_healthy_residual_Nm': np.float64(0.8867382704681794), 'partial50_detect_ms': np.float64(-2888.0), 'partial50_isolation_ok': 1, 'partial50_loss_estimate': np.float64(0.02986486066477106)}
+{'gyro_noise_rad_s': 0.03, 'threshold_Nm': 0.4, 'false_alarms_per_90s': 1, 'max_healthy_residual_Nm': np.float64(0.8691632888594196), 'partial50_detect_ms': np.float64(64.66666666655074), 'partial50_isolation_ok': 3, 'partial50_loss_estimate': np.float64(0.6080403604876113)}
+
+== H6: state estimation in the spin (controllers on estimated state) ==
+gamma 0.0075 rotor 1 true state                   alt loss  0.01 m | tilt   51.1 deg | drift  3.95 m | recover  5.41 s | spin  16.5 rad/s | detect    12 ms (rotor 1) | sat    3% | ok | tilt error max  0.5, last 5 s  0.1 deg
+gamma 0.0075 rotor 1 gravity-referenced (Mahony)  alt loss  0.01 m | tilt   54.4 deg | drift  5.06 m | recover  4.85 s | spin  16.2 rad/s | detect    12 ms (rotor 1) | sat    3% | ok | tilt error max  4.3, last 5 s  2.2 deg
+gamma 0.0075 rotor 1 velocity-aided               alt loss  0.02 m | tilt   54.7 deg | drift  4.69 m | recover  5.88 s | spin  16.5 rad/s | detect    12 ms (rotor 1) | sat    3% | ok | tilt error max  2.1, last 5 s  1.6 deg
+gamma 0.0075 rotor 1 velocity-aided + lever arm   alt loss  0.01 m | tilt   54.3 deg | drift  4.59 m | recover  5.87 s | spin  16.5 rad/s | detect    12 ms (rotor 1) | sat    3% | ok | tilt error max  1.9, last 5 s  1.5 deg
+gamma 0.0075 rotor 2 true state                   alt loss  0.01 m | tilt   51.1 deg | drift  3.96 m | recover  5.41 s | spin  16.5 rad/s | detect    12 ms (rotor 2) | sat    3% | ok | tilt error max  0.5, last 5 s  0.1 deg
+gamma 0.0075 rotor 2 gravity-referenced (Mahony)  alt loss  0.01 m | tilt   51.2 deg | drift  4.49 m | recover  5.23 s | spin  16.2 rad/s | detect    12 ms (rotor 2) | sat    3% | ok | tilt error max  4.0, last 5 s  2.0 deg
+gamma 0.0075 rotor 2 velocity-aided               alt loss  0.01 m | tilt   52.3 deg | drift  4.25 m | recover  5.69 s | spin  16.5 rad/s | detect    12 ms (rotor 2) | sat    3% | ok | tilt error max  1.8, last 5 s  1.4 deg
+gamma 0.0075 rotor 2 velocity-aided + lever arm   alt loss  0.01 m | tilt   52.0 deg | drift  4.19 m | recover  5.70 s | spin  16.5 rad/s | detect    12 ms (rotor 2) | sat    3% | ok | tilt error max  1.6, last 5 s  1.2 deg
+gamma 0.0075 rotor 3 true state                   alt loss  0.16 m | tilt   77.0 deg | drift  7.99 m | recover  7.52 s | spin  26.3 rad/s | detect    12 ms (rotor 3) | sat    5% | ok | tilt error max  1.2, last 5 s  0.3 deg
+gamma 0.0075 rotor 3 gravity-referenced (Mahony)  alt loss  0.04 m | tilt   73.5 deg | drift  7.94 m | recover  8.98 s | spin  25.1 rad/s | detect    12 ms (rotor 3) | sat    5% | ok | tilt error max  8.3, last 5 s  4.7 deg
+gamma 0.0075 rotor 3 velocity-aided               alt loss  0.18 m | tilt   78.0 deg | drift  8.68 m | recover  8.14 s | spin  25.9 rad/s | detect    12 ms (rotor 3) | sat    5% | ok | tilt error max  5.0, last 5 s  4.1 deg
+gamma 0.0075 rotor 3 velocity-aided + lever arm   alt loss  0.12 m | tilt   76.8 deg | drift  8.00 m | recover  7.73 s | spin  26.2 rad/s | detect    12 ms (rotor 3) | sat    5% | ok | tilt error max  4.7, last 5 s  3.9 deg
+gamma 0.0075 rotor 4 true state                   alt loss  0.17 m | tilt   77.0 deg | drift  8.00 m | recover  7.52 s | spin  26.3 rad/s | detect    12 ms (rotor 4) | sat    5% | ok | tilt error max  1.2, last 5 s  0.3 deg
+gamma 0.0075 rotor 4 gravity-referenced (Mahony)  alt loss  0.00 m | tilt   73.6 deg | drift  7.43 m | recover  7.87 s | spin  25.1 rad/s | detect    12 ms (rotor 4) | sat    5% | ok | tilt error max  7.1, last 5 s  4.3 deg
+gamma 0.0075 rotor 4 velocity-aided               alt loss  0.10 m | tilt   77.5 deg | drift  8.07 m | recover  7.89 s | spin  25.9 rad/s | detect    12 ms (rotor 4) | sat    5% | ok | tilt error max  4.7, last 5 s  3.7 deg
+gamma 0.0075 rotor 4 velocity-aided + lever arm   alt loss  0.06 m | tilt   76.6 deg | drift  7.54 m | recover  7.50 s | spin  26.3 rad/s | detect    12 ms (rotor 4) | sat    5% | ok | tilt error max  4.5, last 5 s  3.6 deg
+gamma 0.004 rotor 1 true state                   alt loss  0.00 m | tilt   36.8 deg | drift  1.72 m | recover  6.98 s | spin  29.6 rad/s | detect    12 ms (rotor 1) | sat   15% | ok | tilt error max  0.4, last 5 s  0.2 deg
+gamma 0.004 rotor 1 gravity-referenced (Mahony)  alt loss  0.03 m | tilt   50.3 deg | drift  2.16 m | recover  9.60 s | spin  29.5 rad/s | detect    12 ms (rotor 1) | sat   15% | ok | tilt error max  4.6, last 5 s  3.6 deg
+gamma 0.004 rotor 1 velocity-aided               alt loss  0.03 m | tilt   58.1 deg | drift  2.00 m | recover  7.26 s | spin  29.8 rad/s | detect    12 ms (rotor 1) | sat   14% | ok | tilt error max  3.7, last 5 s  3.0 deg
+gamma 0.004 rotor 1 velocity-aided + lever arm   alt loss  0.01 m | tilt   55.9 deg | drift  2.07 m | recover  7.08 s | spin  29.6 rad/s | detect    12 ms (rotor 1) | sat   14% | ok | tilt error max  3.6, last 5 s  2.8 deg
+
+-- 60 s runs, rotor 1: does the tilt error level off? (mean over the 2 s before each time) --
+gravity {} 10s:1.2 20s:2.2 30s:2.8 40s:3.2 50s:3.6 60s:4.0 | ok
+gravity {'k_bias': 0} 10s:0.9 20s:1.5 30s:1.8 40s:1.9 50s:1.9 60s:1.9 | ok
+velocity+lever {} 10s:0.8 20s:1.4 30s:1.7 40s:1.8 50s:1.8 60s:1.9 | ok
+velocity+lever {'k_bias_vel': 0} 10s:0.8 20s:1.4 30s:1.7 40s:1.8 50s:1.8 60s:1.8 | ok
+
+all results in ~/TriHard/task1/results

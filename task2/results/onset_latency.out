@@ -1,0 +1,6 @@
+campaign: n=80  sim fault delivery (marker -> onset) median 30 ms, p90 114, max 180
+   latency from marker: mean 55.6, worst 576 ms | from physical onset: mean 13.1, median 4, worst 412 ms
+     stop         from onset: mean   3.2 ms, worst    12 ms
+     prop         from onset: mean   4.0 ms, worst    12 ms
+     partial      from onset: mean  22.0 ms, worst    76 ms
+     intermittent from onset: mean  23.4 ms, worst   412 ms

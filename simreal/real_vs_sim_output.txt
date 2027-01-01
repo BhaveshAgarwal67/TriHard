@@ -1,0 +1,29 @@
+real 4ccfe3cb:  666 Hz,  2.2 min airborne, best delay  1.5 ms, lag 10 ms, u_hover 0.36, NSR median 0.490 p99 3.501 p99.9 5.133 max 6.43
+real 72b9c2e1:  790 Hz,  1.9 min airborne, best delay 10.1 ms, lag 10 ms, u_hover 0.70, NSR median 0.195 p99 0.936 p99.9 1.349 max 1.82
+real b2297d72:  667 Hz,  1.9 min airborne, best delay 25.5 ms, lag 10 ms, u_hover 0.67, NSR median 0.273 p99 0.898 p99.9 1.263 max 1.69
+real d708485d:  267 Hz, 11.0 min airborne, best delay 37.5 ms, lag 10 ms, u_hover 0.47, NSR median 0.077 p99 0.196 p99.9 0.241 max 0.32
+real d7aa8abe:  332 Hz,  1.7 min airborne, best delay  9.0 ms, lag 10 ms, u_hover 0.55, NSR median 0.194 p99 0.480 p99.9 0.599 max 0.87
+SITL climb_in:  250 Hz,  0.2 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.002 p99 0.023 p99.9 0.074 max 0.08
+SITL climb_pa:  250 Hz,  0.1 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.002 p99 0.014 p99.9 0.020 max 0.02
+SITL climb_pr:  250 Hz,  0.1 min airborne, best delay 32.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.002 p99 0.009 p99.9 0.015 max 0.02
+SITL climb_st:  250 Hz,  0.2 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.002 p99 0.012 p99.9 0.042 max 0.05
+SITL descent_:  250 Hz,  0.3 min airborne, best delay 28.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.002 p99 0.007 p99.9 0.013 max 0.02
+SITL descent_:  250 Hz,  0.3 min airborne, best delay 28.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.002 p99 0.007 p99.9 0.012 max 0.01
+SITL descent_:  250 Hz,  0.3 min airborne, best delay 28.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.002 p99 0.006 p99.9 0.008 max 0.01
+SITL forward_:  250 Hz,  0.2 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.028 p99 0.056 p99.9 0.555 max 0.94
+SITL forward_:  250 Hz,  0.2 min airborne, best delay 32.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.026 p99 0.340 p99.9 0.853 max 1.16
+SITL forward_:  250 Hz,  0.2 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.029 p99 0.054 p99.9 0.561 max 0.93
+SITL hover_in:  250 Hz,  0.2 min airborne, best delay 16.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.001 p99 0.002 p99.9 0.003 max 0.00
+SITL hover_pa:  250 Hz,  0.2 min airborne, best delay 16.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.001 p99 0.003 p99.9 0.003 max 0.00
+SITL hover_st:  250 Hz,  0.2 min airborne, best delay 16.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.001 p99 0.003 p99.9 0.004 max 0.00
+SITL yaw_inte:  250 Hz,  0.2 min airborne, best delay 60.0 ms, lag 40 ms, u_hover 0.56, NSR median 0.003 p99 0.019 p99.9 0.040 max 0.04
+SITL yaw_part:  250 Hz,  0.2 min airborne, best delay 60.0 ms, lag 40 ms, u_hover 0.56, NSR median 0.003 p99 0.020 p99.9 0.046 max 0.05
+SITL yaw_prop:  250 Hz,  0.2 min airborne, best delay 60.0 ms, lag 20 ms, u_hover 0.56, NSR median 0.004 p99 0.034 p99.9 0.063 max 0.07
+SITL healthy.:  250 Hz, 11.0 min airborne, best delay 24.0 ms, lag 10 ms, u_hover 0.56, NSR median 0.003 p99 0.084 p99.9 0.831 max 4.71
+== real: 5 flights, 18.7 min: NSR median 0.150, p99 2.033, p99.9 3.961
+== SITL: 17 flights, 14.1 min: NSR median 0.003, p99 0.084, p99.9 0.729
+ratio real/SITL at p50: 58.1x
+ratio real/SITL at p99: 24.3x
+ratio real/SITL at p99.9: 5.4x
+real without 4ccfe3cb: median 0.122 p99 0.775 p99.9 1.178
+plot: simreal/real_vs_sim_residual.png

@@ -1,0 +1,229 @@
+diff --git a/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.cpp b/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.cpp
+index f556817ea9..3da4cd2e8d 100644
+--- a/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.cpp
++++ b/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.cpp
+@@ -33,16 +33,18 @@
+ 
+ #include "GZMixingInterfaceESC.hpp"
+ 
++#include <math.h>
++#include <stdlib.h>
++
+ bool GZMixingInterfaceESC::init(const std::string &model_name)
+ {
+-
+-	// ESC feedback: /x500/command/motor_speed
+-	std::string motor_speed_topic = "/" + model_name + "/command/motor_speed";
+-
+-	if (!_node.Subscribe(motor_speed_topic, &GZMixingInterfaceESC::motorSpeedCallback, this)) {
+-		PX4_ERR("failed to subscribe to %s", motor_speed_topic.c_str());
+-		return false;
+-	}
++	// Task 2 fault injection: gz topic /<model>/fault, e.g. "stop 2", "partial 3 0.55", "prop 1", "none"
++	const char *seed = getenv("PX4_FDI_SEED");
++	_rng = seed ? (uint32_t)strtoul(seed, nullptr, 10) * 2654435761u + 1u : 12345u;
++	pthread_mutex_init(&_fault_mutex, nullptr);
++	std::string fault_topic = "/" + model_name + "/fault";
++	_node.Subscribe(fault_topic, &GZMixingInterfaceESC::faultCallback, this);
++	_motor_failure_pub = _node.Advertise<gz::msgs::Int32>("/model/" + model_name + "/motor_failure/motor_number");
+ 
+ 	// output eg /X500/command/motor_speed
+ 	std::string actuator_topic = "/" + model_name + "/command/motor_speed";
+@@ -62,6 +64,124 @@ bool GZMixingInterfaceESC::init(const std::string &model_name)
+ 	return true;
+ }
+ 
++float GZMixingInterfaceESC::uniform()
++{
++	_rng = _rng * 1664525u + 1013904223u;
++	return (float)(_rng >> 8) / 16777216.f;
++}
++
++float GZMixingInterfaceESC::gauss()
++{
++	const float u1 = fmaxf(uniform(), 1e-7f), u2 = uniform();
++	return sqrtf(-2.f * logf(u1)) * cosf(2.f * M_PI_F * u2);
++}
++
++void GZMixingInterfaceESC::faultCallback(const gz::msgs::StringMsg &msg)
++{
++	char kind[32] {};
++	int motor = 0;
++	float scale = 1.f;
++	const int n = sscanf(msg.data().c_str(), "%31s %d %f", kind, &motor, &scale);
++
++	if (n < 1) {
++		return;
++	}
++
++	pthread_mutex_lock(&_fault_mutex);
++	const bool prev_prop = _fault == Fault::Prop;
++	_fault = !strcmp(kind, "stop") ? Fault::Stop : !strcmp(kind, "prop") ? Fault::Prop
++		 : !strcmp(kind, "partial") ? Fault::Partial : !strcmp(kind, "intermittent") ? Fault::Intermittent : Fault::None;
++	_fault_motor = (n >= 2) ? motor - 1 : -1;
++	_fault_scale = (_fault == Fault::Partial && n >= 3) ? scale : 1.f;
++	_inter_restart = true;   // intermittent starts in the failed state; durations are drawn on simulation time
++	const Fault f = _fault;
++	pthread_mutex_unlock(&_fault_mutex);
++
++	// propeller loss: PX4's MotorFailureSystem zeroes the rotor joint inside Gazebo (thrust and drag vanish at once)
++	if (f == Fault::Prop) {
++		gz::msgs::Int32 m;
++		m.set_data(motor);
++		_motor_failure_pub.Publish(m);
++
++	} else if (prev_prop) {
++		gz::msgs::Int32 m;
++		m.set_data(0);
++		_motor_failure_pub.Publish(m);
++	}
++
++	PX4_INFO("fault injection: '%s'", msg.data().c_str());
++}
++
++// Fault models (task2/README.md): stop -> speed command 0 (rotor coasts down with the plugin's time constant);
++// partial s -> speed x sqrt(s) (thrust x s); intermittent -> 0 for 80-250 ms, normal for 150-400 ms; prop -> command
++// unchanged (joint zeroed in Gazebo), ESC reports an unloaded motor at 1.2x the command (capped at 1.3 w_max).
++// ESC telemetry: the speed actually commanded to the plant through the motor plugin's first-order filter
++// (tau up 12.5 ms, down 25 ms, x500_fdi model.sdf) plus 1 % noise.
++void GZMixingInterfaceESC::applyFaultAndPublishEsc(uint16_t outputs[MAX_ACTUATORS], unsigned n)
++{
++	static constexpr float TAU_UP = 0.0125f, TAU_DOWN = 0.025f, W_MAX = 1250.f;
++	const hrt_abstime now = hrt_absolute_time();
++	float meas[MAX_ACTUATORS];
++
++	for (unsigned k = 0; k < n; k++) {
++		meas[k] = outputs[k];
++	}
++
++	pthread_mutex_lock(&_fault_mutex);
++	const int i = _fault_motor;
++
++	if (_fault == Fault::Intermittent) {
++		if (_inter_restart) {
++			_inter_restart = false;
++			_inter_on = true;
++			_inter_next = now + (hrt_abstime)((0.08f + 0.17f * uniform()) * 1e6f);
++
++		} else if (now >= _inter_next) {
++			_inter_on = !_inter_on;
++			_inter_next = now + (hrt_abstime)((_inter_on ? 0.08f + 0.17f * uniform() : 0.15f + 0.25f * uniform()) * 1e6f);
++		}
++	}
++
++	if (i >= 0 && i < (int)n) {
++		if (_fault == Fault::Stop || (_fault == Fault::Intermittent && _inter_on)) {
++			outputs[i] = 0;
++			meas[i] = 0.f;
++
++		} else if (_fault == Fault::Partial) {
++			outputs[i] = (uint16_t)lroundf(outputs[i] * sqrtf(_fault_scale));
++			meas[i] = outputs[i];
++
++		} else if (_fault == Fault::Prop) {
++			meas[i] = fminf(1.2f * outputs[i], 1.3f * W_MAX);
++		}
++	}
++
++	const float dt = (_esc_t_prev == 0) ? 0.004f : math::constrain((now - _esc_t_prev) * 1e-6f, 0.f, 0.05f);
++	_esc_t_prev = now;
++
++	esc_status_s esc_status{};
++	esc_status.esc_count = n;
++
++	for (unsigned k = 0; k < n; k++) {
++		const float tau = (meas[k] > _w_meas[k]) ? TAU_UP : TAU_DOWN;
++		_w_meas[k] += dt / (tau + dt) * (meas[k] - _w_meas[k]);
++		esc_status.esc[k].timestamp = now;
++		esc_status.esc[k].esc_rpm = (int32_t)lroundf(_w_meas[k] * (1.f + 0.01f * gauss()));   // rad/s
++		esc_status.esc_online_flags |= 1 << k;
++
++		if (outputs[k] > 0) {
++			esc_status.esc_armed_flags |= 1 << k;
++		}
++	}
++
++	pthread_mutex_unlock(&_fault_mutex);
++
++	if (now > 0 && n > 0) {
++		esc_status.timestamp = now;
++		_esc_status_pub.publish(esc_status);
++	}
++}
++
+ bool GZMixingInterfaceESC::updateOutputs(uint16_t outputs[MAX_ACTUATORS], unsigned num_outputs,
+ 		unsigned num_control_groups_updated)
+ {
+@@ -77,6 +197,8 @@ bool GZMixingInterfaceESC::updateOutputs(uint16_t outputs[MAX_ACTUATORS], unsign
+ 	}
+ 
+ 	if (active_output_count > 0) {
++		applyFaultAndPublishEsc(outputs, active_output_count);
++
+ 		gz::msgs::Actuators rotor_velocity_message;
+ 		rotor_velocity_message.mutable_velocity()->Resize(active_output_count, 0);
+ 
+@@ -99,32 +221,3 @@ void GZMixingInterfaceESC::Run()
+ 	_mixing_output.updateSubscriptions(false);
+ 	pthread_mutex_unlock(&_node_mutex);
+ }
+-
+-void GZMixingInterfaceESC::motorSpeedCallback(const gz::msgs::Actuators &actuators)
+-{
+-	if (hrt_absolute_time() == 0) {
+-		return;
+-	}
+-
+-	pthread_mutex_lock(&_node_mutex);
+-
+-	esc_status_s esc_status{};
+-	esc_status.esc_count = actuators.velocity_size();
+-
+-	for (int i = 0; i < actuators.velocity_size(); i++) {
+-		esc_status.esc[i].timestamp = hrt_absolute_time();
+-		esc_status.esc[i].esc_rpm = actuators.velocity(i);
+-		esc_status.esc_online_flags |= 1 << i;
+-
+-		if (actuators.velocity(i) > 0) {
+-			esc_status.esc_armed_flags |= 1 << i;
+-		}
+-	}
+-
+-	if (esc_status.esc_count > 0) {
+-		esc_status.timestamp = hrt_absolute_time();
+-		_esc_status_pub.publish(esc_status);
+-	}
+-
+-	pthread_mutex_unlock(&_node_mutex);
+-}
+diff --git a/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.hpp b/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.hpp
+index 5ffe105b5d..2ef1c1990a 100644
+--- a/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.hpp
++++ b/src/modules/simulation/gz_bridge/GZMixingInterfaceESC.hpp
+@@ -73,7 +73,25 @@ private:
+ 
+ 	void Run() override;
+ 
+-	void motorSpeedCallback(const gz::msgs::Actuators &actuators);
++	// Task 2: motor-fault injection and simulated ESC RPM telemetry, applied here, in PX4's output path and
++	// on simulation time, so that a healthy flight has no extra actuation hop (an external relay added latency)
++	void faultCallback(const gz::msgs::StringMsg &msg);
++	void applyFaultAndPublishEsc(uint16_t outputs[MAX_ACTUATORS], unsigned n);
++	float uniform();
++	float gauss();
++
++	enum class Fault : int { None = 0, Stop, Prop, Partial, Intermittent };
++	pthread_mutex_t _fault_mutex;
++	Fault _fault{Fault::None};
++	int _fault_motor{-1};
++	float _fault_scale{1.f};
++	bool _inter_on{false};
++	hrt_abstime _inter_next{0};
++	bool _inter_restart{false};
++	uint32_t _rng{12345};
++	float _w_meas[MAX_ACTUATORS] {};
++	hrt_abstime _esc_t_prev{0};
++	gz::transport::Node::Publisher _motor_failure_pub;
+ 
+ 	gz::transport::Node &_node;
+ 	pthread_mutex_t _node_mutex;

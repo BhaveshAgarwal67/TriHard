@@ -1,0 +1,644 @@
+{
+ "campaign": [
+  {
+   "name": "climb_intermittent_m1",
+   "phase": "climb",
+   "fault": "intermittent",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 7.999999999999119
+  },
+  {
+   "name": "climb_intermittent_m2",
+   "phase": "climb",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "climb_intermittent_m3",
+   "phase": "climb",
+   "fault": "intermittent",
+   "delivery_ms": 140.00000000000057,
+   "lat_marker_ms": 140.00000000000057,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "climb_intermittent_m4",
+   "phase": "climb",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "climb_partial_m1",
+   "phase": "climb",
+   "fault": "partial",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 39.99999999999915,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "climb_partial_m2",
+   "phase": "climb",
+   "fault": "partial",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 55.999999999997385,
+   "lat_onset_ms": 23.999999999997357
+  },
+  {
+   "name": "climb_partial_m3",
+   "phase": "climb",
+   "fault": "partial",
+   "delivery_ms": 40.0000000000027,
+   "lat_marker_ms": 64.00000000000006,
+   "lat_onset_ms": 23.999999999997357
+  },
+  {
+   "name": "climb_partial_m4",
+   "phase": "climb",
+   "fault": "partial",
+   "delivery_ms": 35.99999999999781,
+   "lat_marker_ms": 51.9999999999996,
+   "lat_onset_ms": 16.00000000000179
+  },
+  {
+   "name": "climb_prop_m1",
+   "phase": "climb",
+   "fault": "prop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 23.999999999997357,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "climb_prop_m2",
+   "phase": "climb",
+   "fault": "prop",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "climb_prop_m3",
+   "phase": "climb",
+   "fault": "prop",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "climb_prop_m4",
+   "phase": "climb",
+   "fault": "prop",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "climb_stop_m1",
+   "phase": "climb",
+   "fault": "stop",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "climb_stop_m2",
+   "phase": "climb",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "climb_stop_m3",
+   "phase": "climb",
+   "fault": "stop",
+   "delivery_ms": 36.000000000001364,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "climb_stop_m4",
+   "phase": "climb",
+   "fault": "stop",
+   "delivery_ms": 76.00000000000051,
+   "lat_marker_ms": 88.00000000000097,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "descent_intermittent_m1",
+   "phase": "descent",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 27.999999999998693,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "descent_intermittent_m2",
+   "phase": "descent",
+   "fault": "intermittent",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "descent_intermittent_m3",
+   "phase": "descent",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000358,
+   "lat_marker_ms": 32.00000000000358,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "descent_intermittent_m4",
+   "phase": "descent",
+   "fault": "intermittent",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "descent_partial_m1",
+   "phase": "descent",
+   "fault": "partial",
+   "delivery_ms": 32.00000000000358,
+   "lat_marker_ms": 64.00000000000006,
+   "lat_onset_ms": 31.999999999996476
+  },
+  {
+   "name": "descent_partial_m2",
+   "phase": "descent",
+   "fault": "partial",
+   "delivery_ms": 112.00000000000188,
+   "lat_marker_ms": 140.00000000000057,
+   "lat_onset_ms": 27.999999999998693
+  },
+  {
+   "name": "descent_partial_m3",
+   "phase": "descent",
+   "fault": "partial",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 39.99999999999915,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "descent_partial_m4",
+   "phase": "descent",
+   "fault": "partial",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 19.999999999999574
+  },
+  {
+   "name": "descent_prop_m1",
+   "phase": "descent",
+   "fault": "prop",
+   "delivery_ms": 12.000000000000455,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "descent_prop_m2",
+   "phase": "descent",
+   "fault": "prop",
+   "delivery_ms": 15.999999999998238,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 8.000000000002672
+  },
+  {
+   "name": "descent_prop_m3",
+   "phase": "descent",
+   "fault": "prop",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "descent_prop_m4",
+   "phase": "descent",
+   "fault": "prop",
+   "delivery_ms": 135.99999999999568,
+   "lat_marker_ms": 140.00000000000057,
+   "lat_onset_ms": 4.0000000000048885
+  },
+  {
+   "name": "descent_stop_m1",
+   "phase": "descent",
+   "fault": "stop",
+   "delivery_ms": 20.000000000003126,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 11.999999999996902
+  },
+  {
+   "name": "descent_stop_m2",
+   "phase": "descent",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "descent_stop_m3",
+   "phase": "descent",
+   "fault": "stop",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 31.999999999996476,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "descent_stop_m4",
+   "phase": "descent",
+   "fault": "stop",
+   "delivery_ms": 19.99999999999602,
+   "lat_marker_ms": 31.999999999996476,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "forward_intermittent_m1",
+   "phase": "forward",
+   "fault": "intermittent",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 7.999999999999119
+  },
+  {
+   "name": "forward_intermittent_m2",
+   "phase": "forward",
+   "fault": "intermittent",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "forward_intermittent_m3",
+   "phase": "forward",
+   "fault": "intermittent",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "forward_intermittent_m4",
+   "phase": "forward",
+   "fault": "intermittent",
+   "delivery_ms": 164.00000000000148,
+   "lat_marker_ms": 576.0000000000005,
+   "lat_onset_ms": 411.99999999999903
+  },
+  {
+   "name": "forward_partial_m1",
+   "phase": "forward",
+   "fault": "partial",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 15.999999999998238
+  },
+  {
+   "name": "forward_partial_m2",
+   "phase": "forward",
+   "fault": "partial",
+   "delivery_ms": 44.00000000000048,
+   "lat_marker_ms": 56.00000000000094,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "forward_partial_m3",
+   "phase": "forward",
+   "fault": "partial",
+   "delivery_ms": 36.000000000001364,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 7.999999999999119
+  },
+  {
+   "name": "forward_partial_m4",
+   "phase": "forward",
+   "fault": "partial",
+   "delivery_ms": 147.9999999999997,
+   "lat_marker_ms": 224.0000000000002,
+   "lat_onset_ms": 76.00000000000051
+  },
+  {
+   "name": "forward_prop_m1",
+   "phase": "forward",
+   "fault": "prop",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "forward_prop_m2",
+   "phase": "forward",
+   "fault": "prop",
+   "delivery_ms": 15.999999999998238,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 8.000000000002672
+  },
+  {
+   "name": "forward_prop_m3",
+   "phase": "forward",
+   "fault": "prop",
+   "delivery_ms": 71.99999999999918,
+   "lat_marker_ms": 80.00000000000185,
+   "lat_onset_ms": 8.000000000002672
+  },
+  {
+   "name": "forward_prop_m4",
+   "phase": "forward",
+   "fault": "prop",
+   "delivery_ms": 131.9999999999979,
+   "lat_marker_ms": 143.99999999999835,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "forward_stop_m1",
+   "phase": "forward",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "forward_stop_m2",
+   "phase": "forward",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 27.999999999998693,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "forward_stop_m3",
+   "phase": "forward",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "forward_stop_m4",
+   "phase": "forward",
+   "fault": "stop",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "hover_intermittent_m1",
+   "phase": "hover",
+   "fault": "intermittent",
+   "delivery_ms": 15.999999999998238,
+   "lat_marker_ms": 27.999999999998693,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "hover_intermittent_m2",
+   "phase": "hover",
+   "fault": "intermittent",
+   "delivery_ms": 35.99999999999781,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": -3.999999999997783
+  },
+  {
+   "name": "hover_intermittent_m3",
+   "phase": "hover",
+   "fault": "intermittent",
+   "delivery_ms": 36.000000000001364,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "hover_intermittent_m4",
+   "phase": "hover",
+   "fault": "intermittent",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "hover_partial_m1",
+   "phase": "hover",
+   "fault": "partial",
+   "delivery_ms": 172.0000000000006,
+   "lat_marker_ms": 192.00000000000017,
+   "lat_onset_ms": 19.999999999999574
+  },
+  {
+   "name": "hover_partial_m2",
+   "phase": "hover",
+   "fault": "partial",
+   "delivery_ms": 36.000000000001364,
+   "lat_marker_ms": 68.00000000000139,
+   "lat_onset_ms": 32.00000000000003
+  },
+  {
+   "name": "hover_partial_m3",
+   "phase": "hover",
+   "fault": "partial",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "hover_partial_m4",
+   "phase": "hover",
+   "fault": "partial",
+   "delivery_ms": 39.99999999999915,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "hover_prop_m1",
+   "phase": "hover",
+   "fault": "prop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 23.999999999997357,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "hover_prop_m2",
+   "phase": "hover",
+   "fault": "prop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "hover_prop_m3",
+   "phase": "hover",
+   "fault": "prop",
+   "delivery_ms": 135.99999999999923,
+   "lat_marker_ms": 140.00000000000057,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "hover_prop_m4",
+   "phase": "hover",
+   "fault": "prop",
+   "delivery_ms": 23.999999999997357,
+   "lat_marker_ms": 27.999999999998693,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "hover_stop_m1",
+   "phase": "hover",
+   "fault": "stop",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "hover_stop_m2",
+   "phase": "hover",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "hover_stop_m3",
+   "phase": "hover",
+   "fault": "stop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 28.000000000002245,
+   "lat_onset_ms": 8.000000000002672
+  },
+  {
+   "name": "hover_stop_m4",
+   "phase": "hover",
+   "fault": "stop",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 7.999999999999119
+  },
+  {
+   "name": "yaw_intermittent_m1",
+   "phase": "yaw",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "yaw_intermittent_m2",
+   "phase": "yaw",
+   "fault": "intermittent",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 7.999999999999119
+  },
+  {
+   "name": "yaw_intermittent_m3",
+   "phase": "yaw",
+   "fault": "intermittent",
+   "delivery_ms": 28.000000000002245,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "yaw_intermittent_m4",
+   "phase": "yaw",
+   "fault": "intermittent",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "yaw_partial_m1",
+   "phase": "yaw",
+   "fault": "partial",
+   "delivery_ms": 35.99999999999781,
+   "lat_marker_ms": 39.99999999999915,
+   "lat_onset_ms": 4.000000000001336
+  },
+  {
+   "name": "yaw_partial_m2",
+   "phase": "yaw",
+   "fault": "partial",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 44.00000000000048,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "yaw_partial_m3",
+   "phase": "yaw",
+   "fault": "partial",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 68.00000000000139,
+   "lat_onset_ms": 36.000000000001364
+  },
+  {
+   "name": "yaw_partial_m4",
+   "phase": "yaw",
+   "fault": "partial",
+   "delivery_ms": 27.999999999998693,
+   "lat_marker_ms": 68.00000000000139,
+   "lat_onset_ms": 40.0000000000027
+  },
+  {
+   "name": "yaw_prop_m1",
+   "phase": "yaw",
+   "fault": "prop",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 27.999999999998693,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "yaw_prop_m2",
+   "phase": "yaw",
+   "fault": "prop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 23.999999999997357,
+   "lat_onset_ms": 3.999999999997783
+  },
+  {
+   "name": "yaw_prop_m3",
+   "phase": "yaw",
+   "fault": "prop",
+   "delivery_ms": 24.00000000000091,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 0.0
+  },
+  {
+   "name": "yaw_prop_m4",
+   "phase": "yaw",
+   "fault": "prop",
+   "delivery_ms": 12.000000000000455,
+   "lat_marker_ms": 24.00000000000091,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "yaw_stop_m1",
+   "phase": "yaw",
+   "fault": "stop",
+   "delivery_ms": 36.000000000001364,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "yaw_stop_m2",
+   "phase": "yaw",
+   "fault": "stop",
+   "delivery_ms": 19.999999999999574,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 12.000000000000455
+  },
+  {
+   "name": "yaw_stop_m3",
+   "phase": "yaw",
+   "fault": "stop",
+   "delivery_ms": 180.00000000000327,
+   "lat_marker_ms": 176.00000000000193,
+   "lat_onset_ms": -4.000000000001336
+  },
+  {
+   "name": "yaw_stop_m4",
+   "phase": "yaw",
+   "fault": "stop",
+   "delivery_ms": 32.00000000000003,
+   "lat_marker_ms": 32.00000000000003,
+   "lat_onset_ms": 0.0
+  }
+ ]
+}

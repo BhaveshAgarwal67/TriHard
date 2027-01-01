@@ -1,0 +1,25 @@
+{
+ "name": "forward_prop_m1",
+ "phase": "forward",
+ "fault": "prop",
+ "fault_code": 2,
+ "motor": 1,
+ "severity": 0.0,
+ "seed": 3005,
+ "t_fault_offset": 6.143569799569368,
+ "params": [],
+ "ok": true,
+ "error": null,
+ "ulg": "forward_prop_m1.ulg",
+ "events": [
+  "[  13.04] fault_detector start: rc=0  ",
+  "[  14.54] PX4: Preflight Fail: system power unavailable",
+  "[  14.60] PX4: [logger] ./log/2026-10-17/17_14_26.ulg\t",
+  "[  17.57] armed in offboard, climbing to 10.0 m",
+  "[  18.34] PX4: Takeoff detected\t",
+  "[  28.36] phase forward, fault prop motor 1 at +6.14 s",
+  "[  34.52] INJECTED prop 1 (phase forward, pos [41.8, -0.3, -10.0], v [8.1, 0.0, 0.0])",
+  "[  35.18] PX4: Preflight Fail: Attitude failure (roll)",
+  "[  41.44] PX4: Preflight Fail: Attitude failure (roll)"
+ ]
+}

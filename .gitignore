@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.ulg
+task2/logs/
+simreal/real_logs/

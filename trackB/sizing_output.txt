@@ -1,0 +1,52 @@
+== Mass budget ==
+    610 g  Frame: Holybro X500 V2 (plates, arms, landing gear, rails)  [Holybro spec]
+    256 g  Motors 4 x AIR2216II KV920 (with cable)  [T-Motor]
+     52 g  Propellers 4 x T1045  [T-Motor]
+     15 g  ESC: 4-in-1 50 A AM32 (RPM telemetry), 30x30  [estimate]
+     35 g  Flight controller Pixhawk 6C (plastic case)  [estimate]
+     50 g  GPS Holybro M10 + mast  [estimate]
+     80 g  Power module PM02 + wiring, XT60, straps  [estimate]
+     40 g  Telemetry SiK V3 + ELRS receiver  [estimate]
+    437 g  Battery Tattu 4S 5200 mAh 35C  [listing]
+  total 1575 g  -> weight 15.45 N
+
+== Thrust ==  f_max per motor 1140 g = 11.18 N (16 V table x sag 0.925^2, capped by 1.2 kg prop rating)
+  total T/W = 2.89   (target 2.5-3; normal drones ~2)
+
+== Geometry / inertia ==  arm 0.25 m, rotors at (+-0.177, +-0.177) m
+  J = diag(0.0139, 0.0139, 0.0258) kg m^2  (motors as point masses, rest as a 16x16x10 cm box)
+  kappa (reaction torque / thrust) from the 50 % row: 0.0174 m (Gazebo x500 uses 0.016)
+
+== Relaxed hover (motor 1 = front-right failed) ==
+  gamma = yaw drag coefficient tau_z = -gamma r, not on any datasheet: Gazebo identification gave 0.0125 for
+  this size; swept 0.006-0.02.  rho = f_opposite / f_adjacent.
+  gamma 0.0200 rho 0.5: f = [0.   3.98 7.97 7.97] N  spin r =  10.2 rad/s (  582 deg/s)  tilt 39.1 deg  loaded motors at  71% of f_max = 812 g -> 70 % throttle, 7.9 A
+  gamma 0.0200 rho 0.4: f = [0.   3.01 7.53 7.53] N  spin r =  10.2 rad/s (  586 deg/s)  tilt 31.2 deg  loaded motors at  67% of f_max = 767 g -> 67 % throttle, 7.3 A
+  gamma 0.0200 rho 0.3: f = [0.   2.18 7.28 7.28] N  spin r =  10.5 rad/s (  602 deg/s)  tilt 22.6 deg  loaded motors at  65% of f_max = 742 g -> 66 % throttle, 6.9 A
+  gamma 0.0125 rho 0.5: f = [0.   3.31 6.62 6.62] N  spin r =  13.5 rad/s (  773 deg/s)  tilt 20.9 deg  loaded motors at  59% of f_max = 674 g -> 62 % throttle, 6.1 A
+  gamma 0.0125 rho 0.4: f = [0.   2.67 6.66 6.66] N  spin r =  14.5 rad/s (  831 deg/s)  tilt 14.9 deg  loaded motors at  60% of f_max = 679 g -> 63 % throttle, 6.2 A
+  gamma 0.0125 rho 0.3: f = [0.   2.05 6.82 6.82] N  spin r =  15.8 rad/s (  903 deg/s)  tilt  9.8 deg  loaded motors at  61% of f_max = 695 g -> 63 % throttle, 6.4 A
+  gamma 0.0090 rho 0.5: f = [0.   3.16 6.31 6.31] N  spin r =  17.9 rad/s ( 1025 deg/s)  tilt 11.7 deg  loaded motors at  56% of f_max = 643 g -> 61 % throttle, 5.8 A
+  gamma 0.0090 rho 0.4: f = [0.  2.6 6.5 6.5] N  spin r =  19.7 rad/s ( 1126 deg/s)  tilt  8.1 deg  loaded motors at  58% of f_max = 663 g -> 62 % throttle, 6.0 A
+  gamma 0.0090 rho 0.3: f = [0.   2.02 6.75 6.75] N  spin r =  21.7 rad/s ( 1241 deg/s)  tilt  5.2 deg  loaded motors at  60% of f_max = 688 g -> 63 % throttle, 6.3 A
+  gamma 0.0060 rho 0.5: f = [0.   3.1  6.21 6.21] N  spin r =  26.4 rad/s ( 1512 deg/s)  tilt  5.4 deg  loaded motors at  56% of f_max = 633 g -> 60 % throttle, 5.7 A
+  gamma 0.0060 rho 0.4: f = [0.   2.58 6.45 6.45] N  spin r =  29.2 rad/s ( 1676 deg/s)  tilt  3.6 deg  loaded motors at  58% of f_max = 658 g -> 61 % throttle, 6.0 A
+  gamma 0.0060 rho 0.3: f = [0.   2.02 6.72 6.72] N  spin r =  32.4 rad/s ( 1855 deg/s)  tilt  2.3 deg  loaded motors at  60% of f_max = 685 g -> 63 % throttle, 6.3 A
+
+== Design point gamma 0.0125, rho 0.4 ==
+  loaded motors 679 g each (60% of f_max: 40% left for control), opposite motor 272 g
+  spin 14.5 rad/s = 831 deg/s vs gyro range 2000 deg/s (34.9 rad/s): 42% of range
+  current: 2 x 6.2 A + 2.0 A + 0.6 A avionics = 15.0 A
+  ESC: worst case full throttle 16.4 A per motor at 16 V -> rating >= 1.5 x = 25 A (50 A 4-in-1 gives 3x margin; the 20 A ESCs of the ARF kit give only 1.2x)
+  flight time on 3 motors: 5.2 Ah x 80% usable / 15.0 A = 16.7 min
+  (healthy 4-motor hover: 394 g per motor, 12.9 A -> 19.4 min; Holybro quotes ~18 min for the X500 V2 on 5000 mAh)
+  battery C-rate on 3 motors: 2.9C (pack is 35C)
+
+== Arm length trade-off (rho 0.4; gamma = 0.0125 at 0.25 m, scaled with arm^2) ==
+  arm 0.18 m: m 1.505 kg  gamma 0.0065  Jzz 0.0156  tilt  5.5 deg  spin 25.9 rad/s  spare torque 0.64 N m  10-inch props fit: False
+  arm 0.22 m: m 1.545 kg  gamma 0.0097  Jzz 0.0211  tilt 10.3 deg  spin 18.0 rad/s  spare torque 0.74 N m  10-inch props fit: True
+  arm 0.25 m: m 1.575 kg  gamma 0.0125  Jzz 0.0258  tilt 14.9 deg  spin 14.5 rad/s  spare torque 0.80 N m  10-inch props fit: True
+  arm 0.30 m: m 1.625 kg  gamma 0.0180  Jzz 0.0351  tilt 23.8 deg  spin 11.0 rad/s  spare torque 0.83 N m  10-inch props fit: True
+  arm 0.35 m: m 1.675 kg  gamma 0.0245  Jzz 0.0459  tilt 32.6 deg  spin  9.0 rad/s  spare torque 0.76 N m  10-inch props fit: True
+
+plots: trackB/relaxed_hover_sizing.png, trackB/thrust_table_operating_points.png

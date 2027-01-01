@@ -1,0 +1,27 @@
+{
+ "name": "hover_stop_m2",
+ "phase": "hover",
+ "fault": "stop",
+ "fault_code": 1,
+ "motor": 2,
+ "severity": 0.0,
+ "seed": 3001,
+ "t_fault_offset": 3.956868674568414,
+ "params": [],
+ "ok": true,
+ "error": null,
+ "ulg": "hover_stop_m2.ulg",
+ "events": [
+  "[  13.05] fault_detector start: rc=0  ",
+  "[  14.57] PX4: Preflight Fail: system power unavailable",
+  "[  14.62] PX4: [logger] ./log/2026-10-17/17_16_26.ulg\t",
+  "[  17.60] armed in offboard, climbing to 10.0 m",
+  "[  18.21] PX4: Takeoff detected\t",
+  "[  27.93] phase hover, fault stop motor 2 at +3.96 s",
+  "[  31.90] INJECTED stop 2 (phase hover, pos [0.0, 0.0, -10.0], v [0.0, 0.0, 0.0])",
+  "[  32.26] PX4: Preflight Fail: ESC failure detected",
+  "[  34.70] PX4: Preflight Fail: ESC failure detected",
+  "[  38.26] PX4: Preflight Fail: Attitude failure (roll)",
+  "[  38.31] PX4: Preflight Fail: ESC failure detected"
+ ]
+}

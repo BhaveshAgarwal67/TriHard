@@ -1,0 +1,19 @@
+none        0        : det 1.000 lat 55.5 worst 576 iso 1.000 rc 1.000 FA 5 (0.17/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+thrust      0.85     : det 1.000 lat 55.9 worst 576 iso 1.000 rc 1.000 FA 6 (0.21/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+thrust      1.15     : det 1.000 lat 55.4 worst 576 iso 1.000 rc 1.000 FA 4 (0.14/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+inertia     0.8      : det 1.000 lat 59.1 worst 580 iso 1.000 rc 1.000 FA 4 (0.14/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+inertia     1.2      : det 1.000 lat 48.0 worst 220 iso 1.000 rc 1.000 FA 6 (0.21/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+delay       0        : det 0.988 lat 47.3 worst 180 iso 1.000 rc 1.000 FA 49 (1.68/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 0.95, 'intermittent': 1.0}
+delay       8        : det 1.000 lat 58.0 worst 576 iso 1.000 rc 1.000 FA 48 (1.65/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+gyro_bias   0.05     : det 1.000 lat 55.5 worst 576 iso 1.000 rc 1.000 FA 5 (0.17/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+gyro_noise  0.003    : det 1.000 lat 55.3 worst 576 iso 1.000 rc 1.000 FA 5 (0.17/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+gyro_noise  0.01     : det 0.988 lat 53.3 worst 576 iso 1.000 rc 1.000 FA 4 (0.14/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 0.95, 'intermittent': 1.0}
+real_noise  d708485d : det 0.975 lat 52.9 worst 576 iso 1.000 rc 1.000 FA 3 (0.10/min) by fault {'stop': 1.0, 'prop': 0.95, 'partial': 0.95, 'intermittent': 1.0}
+real_noise  72b9c2e1 : det 0.000 lat nan worst nan iso n/a rc n/a FA 81 (2.78/min) by fault {'stop': 0.0, 'prop': 0.0, 'partial': 0.0, 'intermittent': 0.0}
+real_noise d708485d FD_THR 0.5: det 1.000 lat 66.8 worst 584 iso 1.000 FA 3 (0.10/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+real_noise d708485d FD_THR 0.8: det 1.000 lat 103.6 worst 748 iso 1.000 FA 2 (0.07/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+real_noise d708485d FD_THR 1.2: det 0.912 lat 122.8 worst 724 iso 1.000 FA 2 (0.07/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 0.65, 'intermittent': 1.0}
+real_noise 72b9c2e1 FD_THR 0.5: det 0.000 lat nan worst nan iso n/a FA 81 (2.78/min) by fault {'stop': 0.0, 'prop': 0.0, 'partial': 0.0, 'intermittent': 0.0}
+real_noise 72b9c2e1 FD_THR 0.8: det 1.000 lat 93.4 worst 864 iso 1.000 FA 16 (0.55/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}
+real_noise 72b9c2e1 FD_THR 1.2: det 0.975 lat 150.2 worst 1196 iso 1.000 FA 8 (0.27/min) by fault {'stop': 1.0, 'prop': 1.0, 'partial': 0.9, 'intermittent': 1.0}
+plot: simreal/robustness.png

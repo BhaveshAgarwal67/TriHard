@@ -1,0 +1,8 @@
+{'campaign': 'campaign', 'eta_prop': 0.6, 'rule': 'old', 'root_cause': 0.75, 'by_fault': {'stop': 1.0, 'prop': 0.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 0.6, 'rule': 'new', 'root_cause': 0.75, 'by_fault': {'stop': 1.0, 'prop': 0.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 0.8, 'rule': 'old', 'root_cause': 0.75, 'by_fault': {'stop': 1.0, 'prop': 0.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 0.8, 'rule': 'new', 'root_cause': 1.0, 'by_fault': {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 1.0, 'rule': 'old', 'root_cause': 0.75, 'by_fault': {'stop': 1.0, 'prop': 0.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 1.0, 'rule': 'new', 'root_cause': 1.0, 'by_fault': {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 1.2, 'rule': 'old', 'root_cause': 1.0, 'by_fault': {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}}
+{'campaign': 'campaign', 'eta_prop': 1.2, 'rule': 'new', 'root_cause': 1.0, 'by_fault': {'stop': 1.0, 'prop': 1.0, 'partial': 1.0, 'intermittent': 1.0}}

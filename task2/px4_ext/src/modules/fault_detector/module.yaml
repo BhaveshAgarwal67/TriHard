@@ -1,0 +1,240 @@
+module_name: fault_detector
+
+parameters:
+    - group: Fault Detector
+      definitions:
+
+        FD_EN:
+            description:
+                short: "Enable the rotor fault detector"
+            type: int32
+            default: 1
+
+        FD_THR:
+            description:
+                short: "Detection threshold on |r_xy| (N m)"
+            type: float
+            default: 0.3
+            min: 0.01
+            max: 5.0
+            decimal: 3
+            unit: "Nm"
+
+        FD_PERSIST:
+            description:
+                short: "Consecutive gyro samples above threshold before a detection"
+            type: int32
+            default: 3
+            min: 1
+            max: 32
+
+        FD_MATCH:
+            description:
+                short: "Pass the model torque through the w_dot low-pass (matched filtering)"
+            type: int32
+            default: 1
+            min: 0
+            max: 1
+
+        FD_TAU_MOT:
+            description:
+                short: "Motor time constant (s)"
+            type: float
+            default: 0.0125
+            min: 0.0
+            max: 0.2
+            decimal: 3
+            unit: "s"
+
+        FD_TAU_DN:
+            description:
+                short: "Rotor spin-down time constant (s); 0 = symmetric thrust lag FD_TAU_MOT"
+            type: float
+            default: 0.025
+            min: 0.0
+            max: 0.2
+            decimal: 4
+            unit: s
+
+        FD_DELAY:
+            description:
+                short: "Actuator delay in gyro samples (transport + ESC latency)"
+            type: int32
+            default: 4
+            min: 0
+            max: 16
+
+        FD_KAPPA:
+            description:
+                short: "Adaptive threshold gain on the in-flight commanded torque"
+            type: float
+            default: 0.4
+            min: 0.0
+            max: 2.0
+            decimal: 3
+
+        FD_AIR_T:
+            description:
+                short: "Start detecting only after this long airborne (s)"
+            type: float
+            default: 2.0
+            min: 0.0
+            max: 10.0
+            decimal: 1
+            unit: s
+
+        FD_KF:
+            description:
+                short: "Rotor thrust coefficient f = KF w^2 (N s^2)"
+            type: float
+            default: 8.54858e-06
+            decimal: 9
+
+        FD_WMIN:
+            description:
+                short: "Rotor speed at actuator command 0 (rad/s)"
+            type: float
+            default: 150.0
+            decimal: 1
+
+        FD_WMAX:
+            description:
+                short: "Rotor speed at actuator command 1 (rad/s)"
+            type: float
+            default: 1250.0
+            decimal: 1
+
+        FD_IXX:
+            description:
+                short: "Body inertia Ixx, FRD (kg m^2)"
+            type: float
+            default: 0.023845
+            decimal: 6
+
+        FD_IYY:
+            description:
+                short: "Body inertia Iyy, FRD (kg m^2)"
+            type: float
+            default: 0.023845
+            decimal: 6
+
+        FD_IZZ:
+            description:
+                short: "Body inertia Izz, FRD (kg m^2)"
+            type: float
+            default: 0.043894
+            decimal: 6
+
+        FD_IXZ:
+            description:
+                short: "Body inertia Ixz, FRD (kg m^2)"
+            type: float
+            default: 0.0
+            decimal: 6
+
+        FD_GAMMA:
+            description:
+                short: "Yaw rate damping (N m s)"
+            type: float
+            default: 0.012
+            decimal: 4
+
+        FD_DRAG:
+            description:
+                short: "Rotor drag moment coefficient h c_d (N m per (rad/s)(m/s))"
+                long: "In-plane rotor drag -c_d |w_i| v at height h above the centre of mass gives the body torque FD_DRAG (sum w_i) (-v_y, v_x, 0) (FRD). Gazebo x500: h 0.058 m, rotorDragCoefficient 8.06e-5. 0 disables."
+            type: float
+            default: 4.68e-6
+            decimal: 8
+
+        FD_GEOM:
+            description:
+                short: "Rotor geometry source"
+                long: "0: CA_ROTORi_PX/PY/KM (control allocator). 1: symmetric quad with FD_LX, FD_LY, FD_KM."
+            type: int32
+            default: 1
+            min: 0
+            max: 1
+
+        FD_LX:
+            description:
+                short: "Rotor x arm |px| (m), FD_GEOM 1"
+            type: float
+            default: 0.174
+            decimal: 4
+
+        FD_LY:
+            description:
+                short: "Rotor y arm |py| (m), FD_GEOM 1"
+            type: float
+            default: 0.174
+            decimal: 4
+
+        FD_KM:
+            description:
+                short: "Rotor yaw moment / thrust |km| (m), FD_GEOM 1"
+            type: float
+            default: 0.016
+            decimal: 4
+
+        FD_CLS_T:
+            description:
+                short: "Root-cause observation window after detection (s)"
+            type: float
+            default: 0.5
+            min: 0.05
+            max: 3.0
+            decimal: 2
+            unit: "s"
+
+        FD_TOT_LOSS:
+            description:
+                short: "IMU-only root cause: loss estimate above this = total loss"
+            type: float
+            default: 0.8
+            min: 0.1
+            max: 1.5
+            decimal: 2
+
+        FD_RPM_EN:
+            description:
+                short: "Use ESC RPM telemetry for root cause"
+            type: int32
+            default: 1
+            min: 0
+            max: 1
+
+        FD_RC_RULE:
+            description:
+                short: "Root-cause rule: 0 = ESC over-speed means prop loss, 1 = IMU loss estimate + ESC still turning"
+            type: int32
+            default: 1
+            min: 0
+            max: 1
+
+        FD_PROP_ETA:
+            description:
+                short: "Rule 1: minimum ESC speed ratio for prop loss (motor still turning)"
+            type: float
+            default: 0.7
+            min: 0.3
+            max: 1.5
+            decimal: 2
+
+        FD_SYNC:
+            description:
+                short: "Use the motor command published no later than the gyro sample (deterministic, matches the replay)"
+            type: int32
+            default: 1
+            min: 0
+            max: 1
+
+        FD_REARM_T:
+            description:
+                short: "Re-arm after the residual has been quiet this long (s)"
+            type: float
+            default: 2.0
+            min: 0.1
+            max: 30.0
+            decimal: 1
+            unit: "s"

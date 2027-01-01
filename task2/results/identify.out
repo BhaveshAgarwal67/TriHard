@@ -1,0 +1,6 @@
+samples 279126
+identified: {'ly': np.float64(0.06903), 'lx': np.float64(0.09788), 'km_over_l': np.float64(0.01591), 'Dx': np.float64(0.00633), 'Dy': np.float64(-0.01197), 'Dz': np.float64(0.01602), 'ex': np.float64(0.00014), 'ey': np.float64(0.00064), 'ez': np.float64(-0.00012)}
+R^2 per axis (x, y, z): [0.449, 0.538, 0.992] (x, y: closed-loop data, not usable)
+airframe  : {'ly': 0.21, 'lx': 0.13, 'km': 0.05}
+drag fit task2/logs/campaign/healthy.ulg: FD_DRAG = 4.58e-06 (physical h*c_d = 4.68e-06), roll/pitch residual variance explained 88 %, median |r_xy| above 6 m/s 0.11692435680644754 -> 0.022075430941211074 N m
+drag fit task2/logs/random_test/healthy_random_777.ulg: FD_DRAG = 4.52e-06 (physical h*c_d = 4.68e-06), roll/pitch residual variance explained 88 %, median |r_xy| above 6 m/s 0.11305620323991701 -> 0.023339313911363464 N m
